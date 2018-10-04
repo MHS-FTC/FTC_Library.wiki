@@ -7,7 +7,7 @@ Download the latest stable release of this repository and put the extracted fold
 
 If you open one of the classes, you should see a statement like ```package org.firstinspires.ftc.teamcode.FTC_API.Autonomous;```. This should match the folder path it is in. //TODO: Add more here
 
-## Step 2
+## Step 2 - Create file structure and 
 It is recommended to set your teamcode folder up with a couple of additional folders:
 * Autonomous
     * Modules
@@ -36,3 +36,5 @@ public class SimpleRobot extends RobotBase {
 This is the start of the hardware for the bot. This is intentional, keep control and hardware separate. That way, you can modify the hardware (changing a limit from lets say 0.9 to 0.8) once, and have it change for all of the programs you might be using ("TestTeleop", "Test2Teleop", "CompTeleop", "OnlyArmTelop", etc.).
 
 Let's leave this class alone for now and create the subsystem we will actually be controlling. 
+
+## Step 3 - Create Subsystem
