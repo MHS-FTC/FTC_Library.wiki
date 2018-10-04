@@ -15,3 +15,24 @@ It is recommended to set your teamcode folder up with a couple of additional fol
 * Robot
     * Subsystems
 * (in addition to the API_FTC folder you just added)
+
+Then, inside the the Robot folder, go ahead and create a file called `SimpleRobot.java`.
+
+Open this file and enter the following code
+
+```java
+
+import org.firstinspires.ftc.teamcode.FTC_API.Robot.RobotBase;
+
+public class SimpleRobot extends RobotBase {
+    //Will store subsystems as pubic fields here. 
+    //This is bad practice generally, but it makes a lot of sense so we can manipulate them directly
+    SimpleRobot() {
+     //This is the constructor where we will call "addSubsystem()"
+    }
+}
+```
+
+This is the start of the hardware for the bot. This is intentional, keep control and hardware separate. That way, you can modify the hardware (changing a limit from lets say 0.9 to 0.8) once, and have it change for all of the programs you might be using ("TestTeleop", "Test2Teleop", "CompTeleop", "OnlyArmTelop", etc.).
+
+Let's leave this class alone for now and create the subsystem we will actually be controlling. 
