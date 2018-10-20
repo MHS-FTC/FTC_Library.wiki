@@ -38,3 +38,61 @@ This is the start of the hardware for the bot. This is intentional, keep control
 Let's leave this class alone for now and create the subsystem we will actually be controlling. 
 
 ## Step 3 - Create Subsystem
+
+Now that we have the robot, we should actually create the subsystems so we can control the robot. For this example we are going to create two subsystems, a driving subsystem and servo controlled claw that can open and close. Now, we don't actually have a robot with these systems, they are simply theoretical but should help to demonstrate how to create subsystems. 
+
+A subsystem is made up of a single required method and a couple of optional methods. The simplest subsystem would look like this: 
+
+```java
+public class ExampleSubsystem extends Subsystem{
+    @Override
+    public boolean init(HardwareMap hardwareDevices) {
+        telemetry.log("HELLO WORLD!");
+        return true;
+    }
+}
+```
+
+`ExampleSubsystem` would print "HELLO WORLD!" when you initialized it. If you want to run something every tick, update a sensor value or monitor a motor, you would override the tick method with something like this:
+
+```java
+...
+private int counter = 0;
+@Override
+public void tick(){
+  counter++;
+  telemetry.log("This has executed: " + counter + " times.");
+}
+...
+```
+The `tick` method is really flexible and can be used in a lot of different ways. That is the basics, but what happens if you want to respond to user action? What about setting configuration settings?
+
+### Step 3.a - Configuration and User Interaction
+
+So now we need to set motor names, or perhaps the speed of a motor. If the value isn't going to change you can create a constant within the subsystem. For example:
+```java
+private static final double DEFAULT_MOTOR_SPEED = 0.8;
+``` 
+but for things like motor names, you might want to have a way to change them centrally. You can do this via builder methods that you can append to when creating the subsystem. Let me demonstrate. 
+```java
+...
+private String leftMotorName;
+
+public ExampleSubsystem setMotorName(String motorName){
+  leftMotorName = motorName;
+  return this;
+}
+...
+```
+Now you can use `leftMotorName` in the `init()` method to find the left motor. You can call this in the robot by appending the method to the creation of the varible. 
+```java
+public class SimpleRobot extends RobotBase {
+    public ExampleSubsystem example = new ExampleSubsystem().setMotorName("ThingName");
+    SimpleRobot() {
+     addSubsystem(example);
+    }
+}
+```
+### Step 3.b - Drive Subsystem
+
+In order to do anything, it is important to drive. No matter what the challenge for FTC, there is a 100% chance that you will be driving. The Library understands this and has a dedicated piece of code to make that happen. Let me just show you some of the code and we can work from there.
