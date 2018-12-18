@@ -95,4 +95,57 @@ public class SimpleRobot extends RobotBase {
 ```
 ### Step 3.b - Drive Subsystem
 
-In order to do anything, it is important to drive. No matter what the challenge for FTC, there is a 100% chance that you will be driving. The Library understands this and has a dedicated piece of code to make that happen. Let me just show you some of the code and we can work from there.
+In order to do anything, it is important to drive. No matter what the challenge for FTC, there is a 100% chance that you will be driving. The Library understands this and has a dedicated piece of code to make that happen. Let me just show you some of the code and we can work from there. To create a driving subsystem with 2 motors, this is the required code:
+
+```java
+import com.qualcomm.robotcore.hardware.DcMotor;
+import com.qualcomm.robotcore.hardware.HardwareMap;
+import org.firstinspires.ftc.teamcode.FTC_API.Robot.SubSystems.SidedDriveSystemTemplate;
+
+public class Drive extends SidedDriveSystemTemplate {
+    protected DcMotor leftMotor;
+    protected DcMotor rightMotor;
+
+    private String leftMotorName;
+    private String rightMotorName;
+
+    @Override
+    public boolean init(HardwareMap hardwareDevices) {
+        leftMotor = hardwareDevices.dcMotor.get(leftMotorName);
+        rightMotor = hardwareDevices.dcMotor.get(rightMotorName);
+        return true;
+    }
+
+    public Drive setMotorNames(String left, String right) {
+        leftMotorName = left;
+        rightMotorName = right;
+        return this;
+    }
+
+    @Override
+    public DcMotor[] getRightSideMotors() { return new DcMotor[]{rightMotor};}
+
+    @Override
+    public DcMotor[] getLeftSideMotors() { return new DcMotor[]{leftMotor};}
+
+    @Override
+    public void driveTank(double leftPower, double rightPower) {
+        leftMotor.setPower(leftPower);
+        rightMotor.setPower(rightPower);
+    }
+
+    @Override
+    public void driveArcade(double forward, double turn) {
+        double left = forward + turn;
+        double right = forward - turn;
+        driveTank(left, right);
+    }
+
+    @Override
+    public void driveMecanum(double forward, double turn, double strafe) {
+        driveArcade(forward, turn);
+    }
+}
+```
+
+Behind the scenes this has a whole bunch of added functionality. You are guaranteed that your driving subsystem will at least have `driveMecanum()`, `driveArcade()`, `driveTank()` and other methods to deal with encoders and getting the motors from each side. This makes it simple to switch out drive trains because it simply requires the change of system in the robot class and all teleop programs should continue to work as normal. It also means that most driving modules for autonomous will work with all systems. The library will soon (as in after Jan 2019) include a couple default modules that will handle encoder driving automatically. 
