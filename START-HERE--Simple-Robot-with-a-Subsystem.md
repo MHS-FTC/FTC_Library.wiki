@@ -7,7 +7,7 @@ Download the latest stable release of this repository and put the extracted fold
 
 If you open one of the classes, you should see a statement like ```package org.firstinspires.ftc.teamcode.FTC_API.Autonomous;```. This should match the folder path it is in. //TODO: Add more here
 
-## Step 2 - Create file structure and 
+## Step 2 - Create file structure and a simple robot
 It is recommended to set your teamcode folder up with a couple of additional folders:
 * Autonomous
     * Modules
