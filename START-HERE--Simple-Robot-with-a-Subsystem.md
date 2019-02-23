@@ -190,6 +190,6 @@ public class SimpleTeleop extends OpMode{
 }
 ```
 
-Look how short it is! This is what makes this library so nice, when it comes to actually using the code we have written it can be really short. As an example, team 4711's main teleop code for the 2018 - 2019 season is only 30 lines and controls every function of our robot (At this point we have made it to state in Oregon if that helps give perspective). 
+Look how short it is! This is what makes this library so nice, when it comes to actually using the code we have written it can be really short. As an example, team 4711's main teleop loop for the 2018 - 2019 season is only 30 lines and controls every function of our robot (At this point we have made it to state in Oregon if that helps give perspective). The entire class is only about 50 lines (see [here](https://github.com/MHS-FTC/4711-Code-2018-2019/blob/d9b02f02f15570186b147a874fd39627ef044f37/TeamCode/src/main/java/org/firstinspires/ftc/teamcode/Teleop/MainTeleop.java))!
 
 This is the end of the initial tutorial, you can look at other pages to provide some more information about all the capabilities of the library!
