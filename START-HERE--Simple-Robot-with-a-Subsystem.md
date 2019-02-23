@@ -1,4 +1,4 @@
-Lets suppose I have a simple robot, that has a single servo that controls a dial on a dashboard that goes from red to green.
+Lets suppose I have a simple robot, that has wheels we want to control.... How would we do that with this library?
 
 We want to have the ability to add extra features to this robot and make is really simple to make changes to the basis of the control so it is changed on all our programs. This is all made possible by this library. 
 
@@ -149,3 +149,47 @@ public class Drive extends SidedDriveSystemTemplate {
 ```
 
 Behind the scenes this has a whole bunch of added functionality. You are guaranteed that your driving subsystem will at least have `driveMecanum()`, `driveArcade()`, `driveTank()` and other methods to deal with encoders and getting the motors from each side. This makes it simple to switch out drive trains because it simply requires the change of system in the robot class and all teleop programs should continue to work as normal. It also means that most driving modules for autonomous will work with all systems. The library will soon (as in after Jan 2019) include a couple default modules that will handle encoder driving automatically. 
+
+## Step 4 - Actually Drive the thing
+
+Now that we have all the 'backend' code, now it is time to actually drive the robot. Lets the SimpleRobot class that we have been working on so we can add the Drive subsystem and use to create our first teleop program. 
+
+```java
+import org.firstinspires.ftc.teamcode.FTC_API.Robot.RobotBase;
+
+class SimpleRobot extends RobotBase {
+    //Createthe 'Drive' subsystem
+    Drive drive = new Drive().setMotorNames("Left_Motor", "Right_Motor");
+
+    SimpleRobot() {
+        addSubSystem(drive);
+    }
+}
+```
+We can modify that robot as we need and can now create our teleop class:
+
+```java
+import com.qualcomm.robotcore.eventloop.opmode.OpMode;
+import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
+
+@TeleOp(name = "SimpleTeleop")
+public class SimpleTeleop extends OpMode{
+    private SimpleRobot robot = new SimpleRobot();
+
+    @Override
+    public void init() {
+        robot.init(hardwareMap);
+    }
+
+    @Override
+    public void loop() {
+        robot.tick();
+
+        robot.drive.drive(gamepad1.left_stick_y,gamepad1.right_stick_y);
+    }
+}
+```
+
+Look how short it is! This is what makes this library so nice, when it comes to actually using the code we have written it can be really short. As an example, team 4711's main teleop code for the 2018 - 2019 season is only 30 lines and controls every function of our robot (At this point we have made it to state in Oregon if that helps give perspective). 
+
+This is the end of the initial tutorial, you can look at other pages to provide some more information about all the capabilities of the library!
