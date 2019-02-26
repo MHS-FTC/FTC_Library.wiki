@@ -3,9 +3,9 @@ Lets suppose I have a simple robot, that has wheels we want to control.... How w
 We want to have the ability to add extra features to this robot and make is really simple to make changes to the basis of the control so it is changed on all our programs. This is all made possible by this library. 
 
 ## Step 1
-Download the latest stable release of this repository and put the extracted folder (currently named "FTC_API", but it might be different) into the teamcode folder on Android Studio. 
+Download the latest stable release of this repository and put the extracted folder (renamed "FTC_Library") into the teamcode folder on Android Studio. 
 
-If you open one of the classes, you should see a statement like ```package org.firstinspires.ftc.teamcode.FTC_API.Autonomous;```. This should match the folder path it is in. //TODO: Add more here
+If you open one of the classes, you should see a statement like ```package org.firstinspires.ftc.teamcode.FTC_Library.Autonomous;```. This should match the folder path it is in. //TODO: Add more here
 
 ## Step 2 - Create file structure and a simple robot
 It is recommended to set your teamcode folder up with a couple of additional folders:
@@ -22,7 +22,7 @@ Open this file and enter the following code
 
 ```java
 
-import org.firstinspires.ftc.teamcode.FTC_API.Robot.RobotBase;
+import org.firstinspires.ftc.teamcode.FTC_Library.Robot.RobotBase;
 
 public class SimpleRobot extends RobotBase {
     //Will store subsystems as pubic fields here. 
@@ -100,7 +100,7 @@ In order to do anything, it is important to drive. No matter what the challenge 
 ```java
 import com.qualcomm.robotcore.hardware.DcMotor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
-import org.firstinspires.ftc.teamcode.FTC_API.Robot.SubSystems.SidedDriveSystemTemplate;
+import org.firstinspires.ftc.teamcode.FTC_Library.Robot.SubSystems.SidedDriveSystemTemplate;
 
 public class Drive extends SidedDriveSystemTemplate {
     protected DcMotor leftMotor;
@@ -155,7 +155,7 @@ Behind the scenes this has a whole bunch of added functionality. You are guarant
 Now that we have all the 'backend' code, now it is time to actually drive the robot. Lets the SimpleRobot class that we have been working on so we can add the Drive subsystem and use to create our first teleop program. 
 
 ```java
-import org.firstinspires.ftc.teamcode.FTC_API.Robot.RobotBase;
+import org.firstinspires.ftc.teamcode.FTC_Library.Robot.RobotBase;
 
 class SimpleRobot extends RobotBase {
     //Createthe 'Drive' subsystem
